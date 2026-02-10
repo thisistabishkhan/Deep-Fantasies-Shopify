@@ -1,0 +1,82 @@
+<section class="container section-padding">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+    <h2 class="section-title text-center">
+        What Our <span class="script-accent red-text">Lovers</span> Are Saying
+    </h2>
+
+    <div class="carousel-container" id="reviews-carousel">
+        <div class="carousel-track">
+            {% for block in section.blocks %}
+                <div class="card testimonial-card">
+                    <div class="stars">{{ block.settings.rating }}</div>
+                    <p class="review-text">"{{ block.settings.review_text }}"</p>
+                    <p class="review-author">- {{ block.settings.author }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "rating",
+          "label": "Rating",
+          "default": "♥♥♥♥♥"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": "♥♥♥♥♥",
+            "review_text": "After Dark Pouch has everything we need for a spontaneous date night in one gorgeous kit.",
+            "author": "Aisha, Mumbai"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": "♥♥♥♥♥",
+            "review_text": "Secretly Yours made leaving love notes addictive — my partner looks forward to them every day.",
+            "author": "Rohan & Aditi, Delhi"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

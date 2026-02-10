@@ -1,0 +1,82 @@
+{% if section.settings.announcement_enabled %}
+<div class="top-ticker">
+    <div class="top-ticker__inner">
+        <div class="top-ticker__group">
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_1 | replace: 'discreet', '<span class="script-accent gold-text">discreet</span>' }}
+            </span>
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_2 | replace: '10% off', '<span class="script-accent red-text">10% off</span>' }}
+            </span>
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' }}
+            </span>
+        </div>
+        <div class="top-ticker__group" aria-hidden="true">
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_1 | replace: 'discreet', '<span class="script-accent gold-text">discreet</span>' }}
+            </span>
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_2 | replace: '10% off', '<span class="script-accent red-text">10% off</span>' }}
+            </span>
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' }}
+            </span>
+        </div>
+        <div class="top-ticker__group" aria-hidden="true">
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_1 | replace: 'discreet', '<span class="script-accent gold-text">discreet</span>' }}
+            </span>
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_2 | replace: '10% off', '<span class="script-accent red-text">10% off</span>' }}
+            </span>
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' }}
+            </span>
+        </div>
+        <div class="top-ticker__group" aria-hidden="true">
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_1 | replace: 'discreet', '<span class="script-accent gold-text">discreet</span>' }}
+            </span>
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_2 | replace: '10% off', '<span class="script-accent red-text">10% off</span>' }}
+            </span>
+            <span class="top-ticker__text">
+                {{ section.settings.announcement_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' }}
+            </span>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Footer Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "announcement_enabled",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text_1",
+      "label": "Announcement text 1",
+      "default": "Free discreet shipping on all orders"
+    },
+    {
+      "type": "text",
+      "id": "announcement_text_2",
+      "label": "Announcement text 2",
+      "default": "Extra 10% off on prepaid love stories"
+    },
+    {
+      "type": "text",
+      "id": "announcement_text_3",
+      "label": "Announcement text 3",
+      "default": "Guilt-free gifting for every fantasy"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+<section class="container hero text-center blogs-hero">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+    <div class="hero-content">
+        <div class="script-accent gold-text">The Deep Dive</div>
+        <h1 class="hero-title">
+            Stories <span class="script-accent red-text">&amp;</span> Insights
+            <span class="sparkle">✦</span>
+        </h1>
+        {% if blog.description != blank %}
+            <p class="hero-subtitle">{{ blog.description }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="container section-padding">
+    {% if blog.articles.size > 0 %}
+        <div class="blogs-grid">
+            {% for article in blog.articles %}
+                <article class="card article-card blog-card">
+                    <a href="{{ article.url }}" class="blog-link">
+                        {% if article.image %}
+                            <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.image.alt | escape }}" class="product-image">
+                        {% endif %}
+                        <h3 class="article-title">{{ article.title }}</h3>
+                        <p class="article-excerpt">{{ article.excerpt | strip_html | truncate: 150 }}</p>
+                        <div class="blog-post-meta" style="margin-top: 1rem; font-size: 0.85rem; color: #8b7d75;">
+                            <span>{{ article.published_at | date: "%B %d, %Y" }}</span>
+                        </div>
+                        <a href="{{ article.url }}" class="read-more">Read More</a>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center" style="padding: 4rem 0;">
+            <p style="font-size: 1.1rem; color: #6b5b55;">No articles found in this blog.</p>
+        </div>
+    {% endif %}
+</section>

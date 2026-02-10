@@ -1,0 +1,53 @@
+<section class="container hero text-center about-hero">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+    <div class="hero-content">
+        <div class="script-accent gold-text">Our Story</div>
+        <h1 class="hero-title">
+            {{ page.title }}
+            <span class="sparkle">✦</span>
+        </h1>
+        {% if page.metafields.custom.hero_description != blank %}
+            <p class="hero-subtitle">{{ page.metafields.custom.hero_description }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="container section-padding">
+    <div class="about-text-content">
+        <div class="about-section-content">
+            {{ page.content }}
+        </div>
+    </div>
+</section>
+
+{% comment %} Optional: Add featured products section if needed {% endcomment %}
+{% if page.metafields.custom.featured_collection != blank %}
+    <section class="container section-padding">
+        <h2 class="section-title text-center">Featured Products</h2>
+        <div class="about-products-grid">
+            {% assign featured_collection = collections[page.metafields.custom.featured_collection] %}
+            {% for product in featured_collection.products limit: 4 %}
+                <div class="about-product-item">
+                    <div class="about-product-image">
+                        {% if product.featured_image %}
+                            <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title | escape }}" class="about-product-img">
+                        {% endif %}
+                    </div>
+                    <h3 class="about-product-name">{{ product.title }}</h3>
+                    <p class="about-product-desc">{{ product.description | strip_html | truncate: 100 }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}

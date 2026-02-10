@@ -1,0 +1,325 @@
+<section class="container product-breadcrumb">
+    <p class="product-breadcrumb-text">
+        <a href="{{ routes.root_url }}">Home</a> / 
+        {% if collection %}
+            <a href="{{ collection.url }}">{{ collection.title }}</a> / 
+        {% else %}
+            <a href="https://deepfantasies.in/pages/shop">Shop</a> / 
+        {% endif %}
+        <span class="script-accent red-text">{{ product.title }}</span>
+    </p>
+</section>
+
+<section class="container section-padding product-page">
+    <div class="product-page-layout">
+        <div class="product-media">
+            <div class="product-media-scroll">
+                {% for image in product.images %}
+                    <div class="product-media-item">
+                        <img src="{{ image | image_url: width: 800 }}" alt="{{ image.alt | escape }}" class="product-detail-image">
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="product-info">
+            <h1 class="product-detail-title">{{ product.title }}</h1>
+
+            <div class="product-detail-rating">
+                <span class="hearts">♥♥♥♥♥</span>
+                <span class="product-detail-rating-text">4.9/5 · 120+ couples</span>
+            </div>
+
+
+            <div class="product-detail-price-row">
+                <p class="product-detail-price">
+                    {% if product.compare_at_price > product.price %}
+                        <span class="product-detail-compare-price">{{ product.compare_at_price | money }}</span>
+                    {% endif %}
+                    {{ product.price | money }}
+                </p>
+                <p class="product-detail-meta">Inclusive of all taxes · Free discreet shipping in India</p>
+            </div>
+
+            {% if product.metafields.custom.perfect_for != blank %}
+                <div class="product-detail-tags">
+                    <p class="product-detail-tags-label">Perfect for:</p>
+                    <p class="product-detail-tags-text">{{ product.metafields.custom.perfect_for }}</p>
+                </div>
+            {% endif %}
+
+            <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="product-form">
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                <div class="product-detail-cta">
+                    <button type="submit" class="btn-primary product-detail-btn-primary">Add to Cart</button>
+                    <a href="{{ routes.cart_url }}" class="btn-secondary product-detail-btn-secondary">Buy It Now</a>
+                </div>
+            </form>
+
+            {% if product.description != blank %}
+                <div class="product-description-content">
+                    {{ product.description }}
+                </div>
+            {% endif %}
+
+            {% if product.metafields.custom.benefits != blank %}
+                <div class="product-detail-benefits">
+                    <h2 class="product-detail-subtitle">Why couples love this <span class="script-accent gold-text">pouch</span></h2>
+                    <ul class="product-detail-list">
+                        {{ product.metafields.custom.benefits }}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% comment %} Inside Product Section {% endcomment %}
+{% if product.metafields.custom.left_content != blank or product.metafields.custom.right_content != blank %}
+    <section class="container section-padding product-details-sections">
+        <div class="product-details-grid">
+            {% if product.metafields.custom.left_content != blank %}
+                <div class="product-detail-section product-detail-section-left">
+                    <h2 class="product-detail-section-title">
+                        {% if section.settings.inside_section_heading != blank %}
+                            {{ section.settings.inside_section_heading }}
+                        {% else %}
+                            Inside the <span class="script-accent gold-text">{{ product.title }}</span>
+                        {% endif %}
+                    </h2>
+                    <div class="product-detail-content">
+                        {{ product.metafields.custom.left_content | metafield_tag }}
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if product.metafields.custom.right_content != blank %}
+                <div class="product-detail-section product-detail-section-right">
+                    <div class="product-detail-content">
+                        {{ product.metafields.custom.right_content | metafield_tag }}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}
+
+{% comment %} Testimonials Section {% endcomment %}
+{% if section.settings.show_reviews %}
+    <section class="container section-padding product-reviews-section">
+        <div class="floating-hearts-container">
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+            <span class="floating-heart">♥</span>
+        </div>
+        <h2 class="section-title text-center">
+            {% if section.settings.testimonials_heading != blank %}
+                {{ section.settings.testimonials_heading }}
+            {% else %}
+                What Our <span class="script-accent red-text">Lovers</span> Are Saying
+            {% endif %}
+        </h2>
+
+        <div class="carousel-container" id="reviews-carousel">
+            <div class="carousel-track">
+                {% for block in section.blocks %}
+                    {% if block.type == 'review' %}
+                        <div class="card testimonial-card">
+                            <div class="stars">♥♥♥♥♥</div>
+                            <p class="review-text">"{{ block.settings.review_text }}"</p>
+                            <p class="review-author">- {{ block.settings.author }}</p>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endif %}
+
+{% comment %} Love Marquee Section {% endcomment %}
+{% if section.settings.show_love_marquee %}
+    <section class="love-marquee">
+        <div class="love-marquee__inner">
+            <div class="love-marquee__group">
+                <span class="love-marquee__text">{{ section.settings.marquee_text_1 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+                <span class="love-marquee__text">{{ section.settings.marquee_text_2 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+                <span class="love-marquee__text">{{ section.settings.marquee_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            </div>
+            <div class="love-marquee__group" aria-hidden="true">
+                <span class="love-marquee__text">{{ section.settings.marquee_text_1 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+                <span class="love-marquee__text">{{ section.settings.marquee_text_2 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+                <span class="love-marquee__text">{{ section.settings.marquee_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            </div>
+            <div class="love-marquee__group" aria-hidden="true">
+                <span class="love-marquee__text">{{ section.settings.marquee_text_1 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+                <span class="love-marquee__text">{{ section.settings.marquee_text_2 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+                <span class="love-marquee__text">{{ section.settings.marquee_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            </div>
+            <div class="love-marquee__group" aria-hidden="true">
+                <span class="love-marquee__text">{{ section.settings.marquee_text_1 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+                <span class="love-marquee__text">{{ section.settings.marquee_text_2 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+                <span class="love-marquee__text">{{ section.settings.marquee_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            </div>
+        </div>
+    </section>
+{% endif %}
+
+{% comment %} Related Products Section {% endcomment %}
+{% if section.settings.show_related_products %}
+    <section class="container section-padding related-products-section">
+        <h2 class="section-title text-center">
+            {% if section.settings.related_products_heading != blank %}
+                {{ section.settings.related_products_heading }}
+            {% else %}
+                You may also <span class="script-accent red-text">love</span>
+            {% endif %}
+        </h2>
+
+        <div class="carousel-container" id="related-products-carousel">
+            <div class="carousel-track">
+                {% assign related_collection = collection | default: product.collections.first | default: collections.all %}
+                {% assign related_count = 0 %}
+                {% for related_product in related_collection.products %}
+                    {% if related_product.id != product.id and related_count < 4 %}
+                        {% render 'product-card', product: related_product %}
+                        {% assign related_count = related_count | plus: 1 %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Template",
+  "settings": [
+    {
+      "type": "html",
+      "id": "inside_section_heading",
+      "label": "Inside Section Heading",
+      "default": "Inside the <span class=\"script-accent gold-text\">After Dark Pouch</span>",
+      "info": "Customize the heading for the 'Inside' section. Use HTML for styling."
+    },
+    {
+      "type": "html",
+      "id": "testimonials_heading",
+      "label": "Testimonials Section Heading",
+      "default": "What Our <span class=\"script-accent red-text\">Lovers</span> Are Saying",
+      "info": "Customize the testimonials section heading. Use HTML for styling."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reviews",
+      "label": "Show customer reviews",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_love_marquee",
+      "label": "Show Love Marquee",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_1",
+      "label": "Marquee Text 1",
+      "default": "Skip the ordinary, not the fantasy"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_2",
+      "label": "Marquee Text 2",
+      "default": "Turn late nights into rituals"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_3",
+      "label": "Marquee Text 3",
+      "default": "Write your own love story"
+    },
+    {
+      "type": "html",
+      "id": "related_products_heading",
+      "label": "Related Products Section Heading",
+      "default": "You may also <span class=\"script-accent red-text\">love</span>",
+      "info": "Customize the related products section heading. Use HTML for styling."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_products",
+      "label": "Show related products",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "Gifted this to my partner and it became our favorite date night ritual. So romantic!"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Arjun, Bangalore"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Template",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "Gifted this to my partner and it became our favorite date night ritual. So romantic!",
+            "author": "Arjun, Bangalore"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "The quality is amazing and the packaging is so discreet. Perfect for gifting!",
+            "author": "Riya, Mumbai"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "After Dark Pouch exceeded our expectations. The prompts are creative and the whole experience is magical.",
+            "author": "Karan & Pooja, Hyderabad"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "After Dark Pouch has everything we need for a spontaneous date night in one gorgeous kit.",
+            "author": "Alisha, Mumbai"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "After Dark Pouch arrived beautifully packed - it felt like unboxing a secret fantasy.",
+            "author": "Meera, Ahmedabad"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+<section class="container section-padding faq-section">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+    <div class="faq-content">
+        {% if template.suffix == 'faq' %}
+            <div class="script-accent gold-text text-center">{{ section.settings.preheading | default: 'Got Questions?' }}</div>
+        {% endif %}
+        <h2 class="section-title text-center">Frequently Asked <span class="script-accent red-text">Questions</span></h2>
+        {% if template.suffix == 'faq' and section.settings.description != blank %}
+            <p class="text-center faq-description" style="max-width: 600px; margin: 1rem auto 3rem; color: #4a4a4a;">
+                {{ section.settings.description }}
+            </p>
+        {% endif %}
+
+        <div class="faq-container">
+            {% for block in section.blocks %}
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="heart-bullet">♥</span> {{ block.settings.question }}
+                    </button>
+                    <div class="faq-answer">
+                        <p>{{ block.settings.answer }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "preheading",
+      "label": "Pre-heading",
+      "default": "Got Questions?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Find answers to common questions about our products, shipping, and more."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Section",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Is my order shipped discreetly?",
+            "answer": "Yes. All Deep Fantasies orders arrive in plain, unbranded packaging with no product names on the outside."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

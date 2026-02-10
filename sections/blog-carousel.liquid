@@ -1,0 +1,78 @@
+<section class="container section-padding">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+    <h2 class="section-title text-center">
+        The Deep Dive:
+        <span class="script-accent red-text">Stories</span>
+        <span class="script-accent gold-text">&amp;</span>
+        <span class="script-accent red-text">Insights</span>
+    </h2>
+
+    <div class="carousel-container" id="blogs-carousel">
+        <div class="carousel-track">
+            {% if section.settings.blog != blank %}
+                {% for article in blogs[section.settings.blog].articles limit: section.settings.articles_to_show %}
+                    <div class="card article-card">
+                        {% if article.image %}
+                            <img src="{{ article.image | image_url: width: 400 }}" alt="{{ article.image.alt | escape }}" class="product-image">
+                        {% endif %}
+                        <h3 class="article-title">{{ article.title }}</h3>
+                        <p class="article-excerpt">{{ article.excerpt | strip_html | truncate: 100 }}</p>
+                        <a href="{{ article.url }}" class="read-more">Read More</a>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    {% if section.settings.show_view_all %}
+        <div class="view-all-stories-content">
+            <div class="text-center mt-40">
+                <a href="{{ blogs[section.settings.blog].url }}" class="btn-primary">View All Stories</a>
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Blog Carousel",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "articles_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Articles to show",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View All' button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Carousel"
+    }
+  ]
+}
+{% endschema %}

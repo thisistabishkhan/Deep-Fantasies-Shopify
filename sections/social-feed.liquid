@@ -1,0 +1,86 @@
+<section class="container section-padding text-center">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+    <h2 class="section-title">The Social <span class="script-accent red-text">Fantasy</span></h2>
+
+    <div class="carousel-container social-carousel" id="social-carousel">
+        <div class="carousel-track">
+            {% for block in section.blocks %}
+                {% if block.type == 'image' %}
+                    <div class="social-box">
+                        <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.image.alt | escape }}" class="social-image">
+                    </div>
+                {% elsif block.type == 'quote' %}
+                    <div class="social-box quote-box">
+                        <p>"{{ block.settings.quote_text }}"</p>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if section.settings.social_url != blank %}
+        <div class="follow-button-content">
+            <a href="{{ section.settings.social_url }}" target="_blank" class="btn-primary mt-30">Follow @{{ section.settings.social_handle }}</a>
+        </div>
+    {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Social Feed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "social_handle",
+      "label": "Social Media Handle",
+      "default": "DeepFantasies"
+    },
+    {
+      "type": "url",
+      "id": "social_url",
+      "label": "Social Media URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "text",
+          "id": "quote_text",
+          "label": "Quote Text",
+          "default": "To love and be loved..."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Feed"
+    }
+  ]
+}
+{% endschema %}

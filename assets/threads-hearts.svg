@@ -1,0 +1,71 @@
+<svg width="100%" height="420" viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <style>
+      .thread-main {
+        fill: none;
+        stroke: #8B1E3F;
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+      .thread-accent {
+        fill: none;
+        stroke: #C9A24D;
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .heart-red {
+        fill: none;
+        stroke: #8B1E3F;
+        stroke-width: 2;
+      }
+      .heart-gold {
+        fill: none;
+        stroke: #C9A24D;
+        stroke-width: 2;
+      }
+    </style>
+  </defs>
+
+  <!-- Main flowing thread -->
+  <path class="thread-main"
+        d="M -50 260
+           C 150 200, 300 320, 480 260
+           S 780 200, 960 260
+           S 1200 320, 1500 260" />
+
+  <!-- Accent thread -->
+  <path class="thread-accent"
+        d="M -50 280
+           C 200 240, 360 340, 520 280
+           S 820 220, 1040 280
+           S 1280 340, 1500 280" />
+
+  <!-- Hearts -->
+  <path class="heart-red"
+        d="M 220 230
+           C 220 215, 240 215, 240 230
+           C 240 250, 220 260, 220 270
+           C 220 260, 200 250, 200 230
+           C 200 215, 220 215, 220 230 Z" />
+
+  <path class="heart-gold"
+        d="M 620 300
+           C 620 285, 640 285, 640 300
+           C 640 320, 620 330, 620 340
+           C 620 330, 600 320, 600 300
+           C 600 285, 620 285, 620 300 Z" />
+
+  <path class="heart-red"
+        d="M 980 230
+           C 980 215, 1000 215, 1000 230
+           C 1000 250, 980 260, 980 270
+           C 980 260, 960 250, 960 230
+           C 960 215, 980 215, 980 230 Z" />
+
+  <path class="heart-gold"
+        d="M 1180 310
+           C 1180 295, 1200 295, 1200 310
+           C 1200 330, 1180 340, 1180 350
+           C 1180 340, 1160 330, 1160 310
+           C 1160 295, 1180 295, 1180 310 Z" />
+</svg>

@@ -1,0 +1,217 @@
+{% if settings.coming_soon_enable %}
+  {% unless request.design_mode %} <!-- Hide in Editor so admin can work -->
+    <style>
+      #coming-soon-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--color-bg, #FCFAF5);
+        z-index: 2147483647; /* Highest possible Z-index */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        color: var(--color-text, #1A1A1A);
+      }
+
+      .cs-content {
+        max-width: 800px;
+        width: 100%;
+      }
+
+      .cs-title {
+        font-family: var(--font-heading, sans-serif);
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: var(--color-text, #1A1A1A);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .cs-subtitle {
+        font-family: var(--font-script, cursive);
+        color: var(--color-gold, #D4AF37);
+        font-size: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .countdown-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .countdown-item {
+        background: white;
+        padding: 20px;
+        min-width: 120px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: 1px solid rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .countdown-number {
+        font-family: var(--font-heading, sans-serif);
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--color-primary, #CC0000);
+        line-height: 1;
+        margin-bottom: 5px;
+      }
+
+      .countdown-label {
+        font-family: var(--font-body, sans-serif);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #666;
+      }
+      
+      .cs-footer {
+          margin-top: 3rem;
+          font-size: 1rem;
+          color: #666;
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .cs-title { font-size: 2rem; }
+        .cs-subtitle { font-size: 1.5rem; }
+        .countdown-item { min-width: 80px; padding: 10px; }
+        .countdown-number { font-size: 2rem; }
+        .countdown-label { font-size: 0.7rem; }
+      }
+    </style>
+
+    <div id="coming-soon-overlay">
+      <div class="cs-content">
+        <h1 class="cs-title">{{ settings.coming_soon_heading }}</h1>
+        <p class="cs-subtitle">{{ settings.coming_soon_subheading }}</p>
+
+        <div class="countdown-container" id="cs-countdown">
+          <div class="countdown-item">
+            <span class="countdown-number" id="cs-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="cs-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="cs-minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="cs-seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+        
+        <div class="cs-footer">
+            {{ settings.coming_soon_footer }}
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        // Settings from Global Config
+        const testMode = {{ settings.coming_soon_test_mode | default: false }};
+        const testDurationMinutes = {{ settings.coming_soon_test_duration | default: 10 }};
+        const targetDateString = "{{ settings.coming_soon_date }}";
+        
+        let targetTime;
+
+        // Storage Key for Test Mode (to persist the relative start time)
+        const testStorageKey = 'cs_test_target_time';
+
+        if (testMode) {
+            // In test mode, we want "X minutes from NOW".
+            // To make it persist across refreshes (until it expires), we check storage.
+            let storedTarget = localStorage.getItem(testStorageKey);
+            
+            if (storedTarget && new Date(storedTarget) > new Date()) {
+                // Formatting stored target
+                 targetTime = new Date(storedTarget).getTime();
+            } else {
+                // Set new target
+                const now = new Date();
+                now.setMinutes(now.getMinutes() + testDurationMinutes);
+                targetTime = now.getTime();
+                localStorage.setItem(testStorageKey, now.toISOString());
+            }
+        } else {
+            // Normal Mode: Use fixed target date
+            // Handle empty date default
+            let dateStr = targetDateString;
+            
+            if (!dateStr) {
+                const now = new Date();
+                now.setHours(now.getHours() + 24);
+                targetTime = now.getTime();
+            } else {
+                // Fix 2-digit year (e.g. 26-01-23 -> 2026-01-23)
+                // If it starts with a 2-digit number followed by -, assume it's year 20xx
+                if (/^\d{2}-/.test(dateStr)) {
+                    dateStr = '20' + dateStr;
+                }
+
+                // Parse the date string
+                // If no timezone is specified in the string (no Z or +), assume IST (GMT+5:30)
+                if (dateStr.indexOf('Z') === -1 && dateStr.indexOf('+') === -1) {
+                    // Append IST Offset
+                    dateStr += '+05:30';
+                }
+                
+                targetTime = new Date(dateStr).getTime();
+            }
+            // Clear test storage to clean up
+            localStorage.removeItem(testStorageKey);
+        }
+
+        const overlay = document.getElementById('coming-soon-overlay');
+        const elDays = document.getElementById('cs-days');
+        const elHours = document.getElementById('cs-hours');
+        const elMinutes = document.getElementById('cs-minutes');
+        const elSeconds = document.getElementById('cs-seconds');
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetTime - now;
+
+            if (distance < 0) {
+                // Timer expired
+                clearInterval(timerInterval);
+                overlay.style.display = 'none';
+                return;
+            }
+
+            // Calculations
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Update DOM
+            elDays.innerText = days < 10 ? '0' + days : days;
+            elHours.innerText = hours < 10 ? '0' + hours : hours;
+            elMinutes.innerText = minutes < 10 ? '0' + minutes : minutes;
+            elSeconds.innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer(); // Run immediately
+      })();
+    </script>
+  {% endunless %}
+{% endif %}

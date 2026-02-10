@@ -1,0 +1,85 @@
+<section class="container section-padding">
+    <article class="blog-post">
+        <div class="blog-post-content">
+            <div class="blog-post-header">
+                <h1 class="blog-post-title">{{ article.title }}</h1>
+                <div class="blog-post-meta">
+                    <span class="blog-post-date">{{ article.published_at | date: "%B %d, %Y" }}</span>
+                    {% if article.author != blank %}
+                        <span class="blog-post-author">By Deep Fantasies</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if article.image %}
+                <div class="blog-post-featured-image">
+                    <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" class="blog-featured-img">
+                </div>
+            {% endif %}
+
+            <div class="blog-post-body">
+                {% if article.excerpt != blank %}
+                    <div class="blog-intro">
+                        {{ article.excerpt }}
+                    </div>
+                {% endif %}
+
+                {{ article.content }}
+            </div>
+
+            {% if article.tags.size > 0 %}
+                <div class="blog-post-footer">
+                    <div class="blog-tags">
+                        {% for tag in article.tags %}
+                            <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="blog-tag">{{ tag }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="blog-share">
+                <p class="blog-share-text">Share this story:</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url }}{{ article.url }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+                        <img src="{{ 'facebook-f-brands-solid-full.svg' | asset_url }}" alt="Facebook">
+                    </a>
+                    <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <img src="{{ 'instagram-brands-solid-full.svg' | asset_url }}" alt="Instagram">
+                    </a>
+                    <a href="https://pinterest.com/pin/create/button/?url={{ shop.url }}{{ article.url }}&media={{ article.image | image_url: width: 1200 }}&description={{ article.title | url_param_escape }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Pinterest">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="#1A1A1A">
+                            <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.399.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.173 0 7.41 2.967 7.41 6.923 0 4.133-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    {% comment %} Related Articles Section {% endcomment %}
+    {% if blog.articles_count > 1 %}
+        <div class="blog-related">
+            <h2 class="section-title text-center">
+                More <span class="script-accent red-text">Stories</span>
+            </h2>
+            <div class="carousel-container" id="related-blogs-carousel">
+                <div class="carousel-track">
+                    {% assign related_count = 0 %}
+                    {% for related_article in blog.articles %}
+                        {% if related_article.id != article.id and related_count < 4 %}
+                            <div class="card article-card">
+                                {% if related_article.image %}
+                                    <img src="{{ related_article.image | image_url: width: 400 }}" alt="{{ related_article.image.alt | escape }}" class="product-image">
+                                {% endif %}
+                                <h3 class="article-title">{{ related_article.title }}</h3>
+                                <p class="article-excerpt">{{ related_article.excerpt | strip_html | truncate: 100 }}</p>
+                                <a href="{{ related_article.url }}" class="read-more">Read More</a>
+                            </div>
+                            {% assign related_count = related_count | plus: 1 %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</section>

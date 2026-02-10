@@ -1,0 +1,55 @@
+<section class="love-marquee">
+    <div class="love-marquee__inner">
+        <div class="love-marquee__group">
+            <span class="love-marquee__text">{{ section.settings.marquee_text_1 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            <span class="love-marquee__text">{{ section.settings.marquee_text_2 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            <span class="love-marquee__text">{{ section.settings.marquee_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+        </div>
+        <div class="love-marquee__group" aria-hidden="true">
+            <span class="love-marquee__text">{{ section.settings.marquee_text_1 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            <span class="love-marquee__text">{{ section.settings.marquee_text_2 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            <span class="love-marquee__text">{{ section.settings.marquee_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+        </div>
+        <div class="love-marquee__group" aria-hidden="true">
+            <span class="love-marquee__text">{{ section.settings.marquee_text_1 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            <span class="love-marquee__text">{{ section.settings.marquee_text_2 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            <span class="love-marquee__text">{{ section.settings.marquee_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+        </div>
+        <div class="love-marquee__group" aria-hidden="true">
+            <span class="love-marquee__text">{{ section.settings.marquee_text_1 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            <span class="love-marquee__text">{{ section.settings.marquee_text_2 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+            <span class="love-marquee__text">{{ section.settings.marquee_text_3 | replace: 'fantasy', '<span class="script-accent red-text">fantasy</span>' | replace: 'rituals', '<span class="script-accent gold-text">rituals</span>' | replace: 'love story', '<span class="script-accent red-text">love story</span>' }} ✦</span>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Love Marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "marquee_text_1",
+      "label": "Marquee Text 1",
+      "default": "Skip the ordinary, not the fantasy"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_2",
+      "label": "Marquee Text 2",
+      "default": "Turn late nights into rituals"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_3",
+      "label": "Marquee Text 3",
+      "default": "Write your own love story"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Love Marquee"
+    }
+  ]
+}
+{% endschema %}

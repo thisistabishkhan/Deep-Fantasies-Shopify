@@ -1,0 +1,39 @@
+<div class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__overlay"></div>
+    <div class="cart-drawer__content">
+        <div class="cart-drawer__header">
+            <h2 class="cart-drawer__title">Your Cart</h2>
+            <button class="cart-drawer__close" aria-label="Close cart" onclick="closeCartDrawer()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="24" height="24">
+                    <path fill="currentColor" d="M324.5 411.5c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6L214.6 256 347.1 123.5c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L192 233.4 59.5 100.9c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L169.4 256 36.9 388.5c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0L192 278.6 324.5 411.5z"/>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-drawer__body" id="cart-body">
+            <div class="cart-empty" id="cart-empty">
+                <p class="cart-empty__text">Your cart is empty</p>
+                <a href="{{ routes.collections_url }}" class="btn-primary cart-empty__button">Continue Shopping</a>
+            </div>
+            <div class="cart-items" id="cart-items" style="display: none;">
+                <div class="cart-items__list" id="cart-items-list"></div>
+                <div class="cart-drawer__footer">
+                    <div class="cart-subtotal">
+                        <span class="cart-subtotal__label">Subtotal</span>
+                        <span class="cart-subtotal__price" id="cart-subtotal">{{ cart.total_price | money }}</span>
+                    </div>
+                    <p class="cart-note">Taxes and shipping calculated at checkout</p>
+                    <a href="{{ routes.cart_url }}" class="btn-secondary cart-view-btn" id="cart-view">View Cart</a>
+                    <a href="/checkout" class="btn-primary cart-checkout-btn" id="cart-checkout">Checkout</a>
+                    <a href="{{ routes.collections_url }}" class="cart-continue-link">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

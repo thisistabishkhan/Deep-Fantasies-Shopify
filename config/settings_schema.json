@@ -1,0 +1,177 @@
+[
+  {
+    "name": "DF Custom By Viral Inbound",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Announcement Bar"
+      },
+      {
+        "type": "checkbox",
+        "id": "announcement_enabled",
+        "label": "Show announcement bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "announcement_text_1",
+        "label": "Announcement text 1",
+        "default": "Free discreet shipping on all orders"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text_2",
+        "label": "Announcement text 2",
+        "default": "Extra 10% off on prepaid love stories"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text_3",
+        "label": "Announcement text 3",
+        "default": "Guilt-free gifting for every fantasy"
+      },
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_max_width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "label": "Custom logo width",
+        "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image"
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_title",
+        "label": "Newsletter title",
+        "default": "Unlock Your Desires"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_text",
+        "label": "Newsletter description",
+        "default": "Sign up for our newsletter for news, offers and advice."
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary color",
+        "default": "#CC0000"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Gold accent color",
+        "default": "#D4AF37"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Background color",
+        "default": "#FCFAF5"
+      }
+    ]
+  },
+  {
+    "name": "Coming Soon Mode",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "coming_soon_enable",
+        "label": "Enable Coming Soon Mode",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "text",
+        "id": "coming_soon_heading",
+        "label": "Heading",
+        "default": "Something Amazing is Coming"
+      },
+      {
+        "type": "text",
+        "id": "coming_soon_subheading",
+        "label": "Subheading",
+        "default": "Get ready to ignite your passion"
+      },
+      {
+        "type": "text",
+        "id": "coming_soon_footer",
+        "label": "Footer Text",
+        "default": "We are getting ready to launch. Stay tuned."
+      },
+      {
+        "type": "header",
+        "content": "Timer Settings"
+      },
+      {
+        "type": "text",
+        "id": "coming_soon_date",
+        "label": "Target Date (ISO Format)",
+        "info": "Format: YYYY-MM-DDTHH:MM:SS (e.g. 2026-02-14T10:00:00). Leave empty for 24h default.",
+        "default": "2026-02-14T10:00:00"
+      },
+      {
+        "type": "header",
+        "content": "Testing"
+      },
+      {
+        "type": "checkbox",
+        "id": "coming_soon_test_mode",
+        "label": "Enable Test Mode",
+        "info": "Overrides Target Date to count down X minutes from now.",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "coming_soon_test_duration",
+        "label": "Test Duration (Minutes)",
+        "default": 10
+      }
+    ]
+  }
+]

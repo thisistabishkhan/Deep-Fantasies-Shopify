@@ -1,0 +1,314 @@
+{% if section.settings.enable_age_verification %}
+  <style>
+    /* Critical CSS for the Age Gate */
+    #age-verification-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6); /* Softer overlay */
+      z-index: 999999;
+      display: none; /* Hidden by default, JS will show it */
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(8px); /* Stronger blur for elegance */
+    }
+
+    #age-verification-modal {
+      background: var(--color-bg); /* Theme Cream Background */
+      width: 90%;
+      max-width: 500px;
+      padding: 50px 40px;
+      border-radius: 30px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid rgba(212, 175, 55, 0.2); /* Subtle Gold Border */
+    }
+
+    /* Floating Hearts Decoration */
+    #age-verification-modal::before {
+      content: '♥';
+      position: absolute;
+      font-size: 2rem;
+      color: var(--color-gold);
+      top: 20px;
+      left: 20px;
+      opacity: 0.2;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    #age-verification-modal::after {
+      content: '♥';
+      position: absolute;
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      bottom: 20px;
+      right: 20px;
+      opacity: 0.1;
+      animation: float 4s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .age-gate-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .age-gate-headline {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+      color: var(--color-text);
+    }
+    
+    .age-gate-subhead {
+       font-style: italic;
+       color: var(--color-gold);
+       font-family: var(--font-script);
+       font-size: 1.4rem;
+       margin-bottom: 2.5rem;
+       display: block;
+    }
+
+    .age-gate-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+
+    .age-gate-btn-yes {
+      background-color: var(--color-primary); /* Theme Red */
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 16px 48px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      min-width: 200px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);
+      margin-bottom: 0; /* Removing bottom margin to align with flex */
+    }
+
+    .age-gate-btn-yes:hover {
+      background-color: #a00000; /* Darker Red */
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(204, 0, 0, 0.4);
+    }
+
+    .age-gate-link-exit {
+      color: #6b5b55;
+      text-decoration: underline;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+      margin-bottom: 0; /* Removing bottom margin */
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    
+    .age-gate-link-exit:hover {
+        color: var(--color-primary);
+    }
+
+    .age-gate-footer {
+      font-size: 0.85rem;
+      color: #8c7b75;
+      line-height: 1.6;
+    }
+    .age-gate-footer a {
+      color: var(--color-text);
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+    
+    .age-gate-footer a:hover {
+       color: var(--color-primary);
+    }
+
+    /* Blocked View */
+    #age-verification-blocked {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--color-bg);
+      z-index: 9999999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      flex-direction: column;
+    }
+    
+    .blocked-icon {
+        font-size: 4rem;
+        color: var(--color-primary);
+        margin-bottom: 1rem;
+    }
+
+    body.age-gate-locked {
+      overflow: hidden !important;
+      height: 100vh !important;
+    }
+  </style>
+
+  <div id="age-verification-overlay">
+    <div id="age-verification-modal">
+      <div class="age-gate-content">
+        <h2 class="age-gate-headline">{{ section.settings.heading }}</h2>
+        <span class="age-gate-subhead">Welcome to our world</span>
+        
+        <div class="age-gate-actions">
+           <button id="age-btn-yes" class="age-gate-btn-yes">{{ section.settings.yes_button_text }}</button>
+           <button id="age-btn-exit" class="age-gate-link-exit">{{ section.settings.exit_button_text }}</button>
+        </div>
+        
+        <div class="age-gate-footer">
+          {{ section.settings.disclaimer_text }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="age-verification-blocked">
+    <div class="blocked-icon">♥</div>
+    <div style="max-width: 500px;">
+      <h2 style="font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-text); margin-bottom: 1rem;">{{ section.settings.blocked_heading }}</h2>
+      <p style="color: #6b5b55; font-size: 1.1rem; line-height: 1.6;">{{ section.settings.blocked_text }}</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const storageKey = 'age_verified_status';
+      const allowValue = 'allowed';
+      const blockValue = 'blocked';
+      
+      const overlay = document.getElementById('age-verification-overlay');
+      const blockedScreen = document.getElementById('age-verification-blocked');
+      const btnYes = document.getElementById('age-btn-yes');
+      const btnExit = document.getElementById('age-btn-exit');
+      const body = document.body;
+
+      // Check Status Immediate
+      const currentStatus = localStorage.getItem(storageKey);
+
+      if (currentStatus === allowValue) {
+        // Allowed: Do nothing, let user browse
+      } else if (currentStatus === blockValue) {
+        // Blocked: Show blocked screen immediately
+        blockedScreen.style.display = 'flex';
+        body.classList.add('age-gate-locked');
+      } else {
+        // Unknown: Show Age Gate
+        overlay.style.display = 'flex';
+        body.classList.add('age-gate-locked');
+      }
+
+      // Handle YES
+      if(btnYes) {
+        btnYes.addEventListener('click', function() {
+          localStorage.setItem(storageKey, allowValue);
+          overlay.style.display = 'none';
+          body.classList.remove('age-gate-locked');
+        });
+      }
+
+      // Handle EXIT
+      if(btnExit) {
+        btnExit.addEventListener('click', function() {
+          localStorage.setItem(storageKey, blockValue);
+          overlay.style.display = 'none';
+          blockedScreen.style.display = 'flex';
+          // Body remains locked
+        });
+      }
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Age Verification",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_age_verification",
+      "label": "Enable Age Gate",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Are you over 18?"
+    },
+    {
+      "type": "text",
+      "id": "yes_button_text",
+      "label": "Yes Button Text",
+      "default": "YES"
+    },
+    {
+      "type": "text",
+      "id": "exit_button_text",
+      "label": "Exit Link Text",
+      "default": "Exit"
+    },
+    {
+      "type": "richtext",
+      "id": "disclaimer_text",
+      "label": "Disclaimer Text",
+      "default": "<p>By entering the website, you are agreeing to the <a href=\"\/pages\/terms-conditions\/\">Terms of Use</a> and <a href=\"\/pages\/privacy-policy\/\">Privacy Policy</a>.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Blocked Config"
+    },
+    {
+      "type": "text",
+      "id": "blocked_heading",
+      "label": "Blocked Heading",
+      "default": "You're not allowed to visit this site."
+    },
+    {
+      "type": "text",
+      "id": "blocked_text",
+      "label": "Blocked Subtext",
+      "default": "Access is restricted based on your selection."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Age Verification"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,161 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="newsletter-section text-center">
+            <div class="floating-hearts-container">
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+                <span class="floating-heart">♥</span>
+            </div>
+            {% if section.settings.logo != blank %}
+                <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" class="logo-img footer-logo">
+            {% endif %}
+            <h2 class="footer-title">{{ section.settings.newsletter_title | replace: 'Desires', '<span class="script-accent red-text">Desires</span>' }}</h2>
+            <p class="footer-text">{{ section.settings.newsletter_text }}</p>
+            <div class="subscribe-form">
+                {% form 'customer', class: 'newsletter-form' %}
+                    <input type="email" name="contact[email]" placeholder="Your email address" class="email-input" required>
+                    <button type="submit" class="btn-subscribe">Subscribe</button>
+                {% endform %}
+            </div>
+        </div>
+
+        <div class="footer-links-grid">
+            {% for block in section.blocks %}
+                {% case block.type %}
+                    {% when 'link_list' %}
+                        <div class="footer-column">
+                            <h4>{{ block.settings.heading }}</h4>
+                            <ul>
+                                {% for link in linklists[block.settings.menu].links %}
+                                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% when 'social' %}
+                        <div class="footer-column">
+                            <h4>Social</h4>
+                            <div class="social-icons">
+                                {% if section.settings.social_instagram != blank %}
+                                    <a href="{{ section.settings.social_instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                        <img src="{{ 'instagram-brands-solid-full.svg' | asset_url }}" alt="Instagram">
+                                    </a>
+                                {% endif %}
+                                {% if section.settings.social_facebook != blank %}
+                                    <a href="{{ section.settings.social_facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                        <img src="{{ 'facebook-f-brands-solid-full.svg' | asset_url }}" alt="Facebook">
+                                    </a>
+                                {% endif %}
+                                {% if section.settings.social_pinterest != blank %}
+                                    <a href="{{ section.settings.social_pinterest }}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="#1A1A1A">
+                                            <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.399.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.173 0 7.41 2.967 7.41 6.923 0 4.133-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>
+                                        </svg>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                {% endcase %}
+            {% endfor %}
+        </div>
+
+        <div class="copyright text-center">
+            © {{ 'now' | date: '%Y' }} {{ shop.name }}. Made with <span class="red-text">♥</span> by <a href="https://viralinbound.com" target="_blank" rel="noopener">Viral Inbound</a>.
+        </div>
+    </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter title",
+      "default": "Unlock Your Desires"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter description",
+      "default": "Sign up for our newsletter for news, offers and advice."
+    },
+    {
+      "type": "text",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "text",
+      "id": "social_facebook",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "text",
+      "id": "social_pinterest",
+      "label": "Pinterest URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Link List",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social Media",
+      "limit": 1
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Products"
+        }
+      },
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Explore"
+        }
+      },
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Support"
+        }
+      },
+      {
+        "type": "social"
+      }
+    ]
+  }
+}
+{% endschema %}

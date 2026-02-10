@@ -1,0 +1,25 @@
+{% comment %}
+  Renders rich text metafield content
+  Accepts:
+  - metafield: {Object} The metafield object to render
+{% endcomment %}
+
+{% if metafield == blank %}
+  
+{% endif %}
+
+{% comment %} 
+  For rich text metafields in Shopify, outputting the metafield directly
+  should automatically convert it to HTML. If it's showing as JSON,
+  the metafield type might need to be changed to 'rich_text' in Shopify admin.
+{% endcomment %}
+{% if metafield.type == 'rich_text' or metafield.type == 'single_line_text_field' %}
+  {{ metafield }}
+{% else %}
+  {% comment %} Try to access the value property which might contain HTML {% endcomment %}
+  {% if metafield.value %}
+    {{ metafield.value }}
+  {% else %}
+    {{ metafield }}
+  {% endif %}
+{% endif %}

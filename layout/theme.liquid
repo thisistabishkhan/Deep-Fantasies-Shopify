@@ -1,0 +1,47 @@
+{% comment %}
+  Theme: DF Custom By Viral Inbound
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}{% if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+    
+    {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% if settings.favicon != blank %}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {% endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    {{ 'style.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'allowed-pincodes.js' | asset_url }}" defer></script>
+    
+    {{ content_for_header }}
+</head>
+
+<body class="template-{{ template.name | handle }}">
+    {% section 'coming-soon' %}
+    {% section 'age-verification' %}
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+    
+    <main id="MainContent" role="main">
+        {{ content_for_layout }}
+    </main>
+    
+    {% section 'footer_ticker' %}
+    {% section 'footer' %}
+    {% section 'cart-drawer' %}
+    {% section 'search-drawer' %}
+    
+    {{ 'script.js' | asset_url | script_tag }}
+</body>
+</html>

@@ -1,0 +1,82 @@
+<section class="container hero text-center shop-hero">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+    <div class="hero-content">
+        <div class="script-accent gold-text">Shop The Collection</div>
+        <h1 class="hero-title">
+            All <span class="script-accent red-text">Products</span>
+            <span class="sparkle">✦</span>
+        </h1>
+        {% if page.metafields.custom.hero_description != blank %}
+            <p class="hero-subtitle">{{ page.metafields.custom.hero_description }}</p>
+        {% elsif page.content != blank %}
+            <p class="hero-subtitle">{{ page.content | strip_html | truncate: 150 }}</p>
+        {% else %}
+            <p class="hero-subtitle">Discover our complete collection of intimate products designed for couples.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="container section-padding">
+    <div class="curated-edit-content">
+        {% comment %} Check if a specific collection is set in page metafields {% endcomment %}
+        {% if page.metafields.custom.shop_collection != blank %}
+            {% assign shop_collection = collections[page.metafields.custom.shop_collection] %}
+            {% if shop_collection.products.size > 0 %}
+                <div class="grid grid-4 products-grid">
+                    {% for product in shop_collection.products %}
+                        {% render 'product-card', product: product %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center" style="padding: 4rem 0;">
+                    <p style="font-size: 1.1rem; color: #6b5b55; margin-bottom: 1.5rem;">This collection is currently empty.</p>
+                    <a href="{{ routes.collections_url }}" class="btn-primary">Browse All Collections</a>
+                </div>
+            {% endif %}
+        {% elsif collections.all.products.size > 0 %}
+            {% comment %} Use the 'all' collection which contains all products {% endcomment %}
+            <div class="grid grid-4 products-grid">
+                {% for product in collections.all.products %}
+                    {% render 'product-card', product: product %}
+                {% endfor %}
+            </div>
+        {% else %}
+            {% comment %} Fallback: Display products from all collections {% endcomment %}
+            {% assign has_products = false %}
+            {% for collection in collections %}
+                {% if collection.products_count > 0 %}
+                    {% assign has_products = true %}
+                    {% break %}
+                {% endif %}
+            {% endfor %}
+            
+            {% if has_products %}
+                <div class="grid grid-4 products-grid">
+                    {% for collection in collections %}
+                        {% if collection.products_count > 0 %}
+                            {% for product in collection.products %}
+                                {% render 'product-card', product: product %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center" style="padding: 4rem 0;">
+                    <p style="font-size: 1.1rem; color: #6b5b55; margin-bottom: 1.5rem;">No products available at the moment.</p>
+                    <a href="{{ routes.collections_url }}" class="btn-primary">Browse Collections</a>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>

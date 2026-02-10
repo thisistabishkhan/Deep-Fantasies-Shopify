@@ -1,0 +1,146 @@
+<section class="container section-padding policy-section">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+
+    <div class="policy-header text-center">
+        {% if section.settings.preheading != blank %}
+            <div class="script-accent gold-text">{{ section.settings.preheading }}</div>
+        {% endif %}
+        
+        <h1 class="section-title">
+            {{ section.settings.page_title | default: page.title }} 
+            {% if section.settings.page_subtitle != blank %}
+                <span class="script-accent red-text">{{ section.settings.page_subtitle }}</span>
+            {% endif %}
+        </h1>
+
+        {% if section.settings.last_updated != blank %}
+            <p class="last-updated">{{ section.settings.last_updated }}</p>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+            <div class="policy-description" style="max-width: 800px; margin: 0 auto 3rem;">
+                {{ section.settings.description }}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="policy-content-container" style="max-width: 800px; margin: 0 auto;">
+        {% for block in section.blocks %}
+            <div class="policy-block margin-bottom-30">
+                <h3 class="policy-block-title">
+                    <span class="policy-number">{{ block.settings.number }}</span> 
+                    {{ block.settings.title_plain }} 
+                    <span class="script-accent {{ block.settings.accent_color }}-text">{{ block.settings.title_accent }}</span>
+                </h3>
+                <div class="policy-block-content">
+                    {{ block.settings.content }}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Terms Conditions Content",
+  "settings": [
+    {
+      "type": "text",
+      "id": "preheading",
+      "label": "Pre-heading",
+      "default": "Legal Stuff"
+    },
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page Title Main Text",
+      "default": "Terms &"
+    },
+    {
+      "type": "text",
+      "id": "page_subtitle",
+      "label": "Page Title Accent Text",
+      "default": "Conditions"
+    },
+    {
+      "type": "text",
+      "id": "last_updated",
+      "label": "Last Updated Text",
+      "default": "Updated January 1, 2026"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Intro Description"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "policy_item",
+      "name": "Policy Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number (e.g. 1.)",
+          "default": "1."
+        },
+        {
+          "type": "text",
+          "id": "title_plain",
+          "label": "Title Standard Text",
+          "default": "General"
+        },
+        {
+          "type": "text",
+          "id": "title_accent",
+          "label": "Title Script/Accent Text",
+          "default": "Usage"
+        },
+        {
+          "type": "select",
+          "id": "accent_color",
+          "label": "Accent Color",
+          "options": [
+            { "value": "gold", "label": "Gold" },
+            { "value": "red", "label": "Red" }
+          ],
+          "default": "gold"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Terms Conditions Content",
+      "blocks": [
+        {
+          "type": "policy_item",
+          "settings": {
+            "number": "1.",
+            "title_plain": "General",
+            "title_accent": "Usage",
+            "accent_color": "gold"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

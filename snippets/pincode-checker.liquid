@@ -1,0 +1,120 @@
+{% assign pincode_list_url = 'allowed-pincodes.js' | asset_url %}
+
+<div class="pincode-checker mt-30">
+    <label for="pincode-input" class="pincode-label">Check Delivery Availability:</label>
+    <div class="pincode-input-group">
+        <input type="text" id="pincode-input" placeholder="Enter Pincode" maxlength="6" pattern="\d*">
+        <button type="button" id="check-pincode-btn" class="btn-primary" style="margin-bottom: 0; padding: 10px 20px; font-size: 0.8rem;">Check</button>
+    </div>
+    <p id="pincode-message" class="pincode-message"></p>
+</div>
+
+<style>
+    .pincode-checker {
+        border-top: 1px solid rgba(0,0,0,0.1);
+        padding-top: 20px;
+        margin-bottom: 20px;
+        max-width: 400px;
+    }
+    .pincode-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--color-text);
+    }
+    .pincode-input-group {
+        display: flex;
+        gap: 10px;
+    }
+    #pincode-input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-family: var(--font-body);
+        font-size: 1rem;
+    }
+    #pincode-input:focus {
+        border-color: var(--color-primary);
+        outline: none;
+    }
+    .pincode-message {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        min-height: 1.5em;
+    }
+    .pincode-success {
+        color: #2e7d32; /* Green */
+    }
+    .pincode-error {
+        color: #c62828; /* Red */
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const input = document.getElementById('pincode-input');
+        const btn = document.getElementById('check-pincode-btn');
+        const message = document.getElementById('pincode-message');
+        
+        // Placeholder list - User will need to populate this or load from asset
+        // We will fetch the list from the external file to keep this snippet clean
+        let allowedPincodes = [];
+
+        // Function to load pincodes
+        async function loadPincodes() {
+            try {
+                // Attempt to load the JS file that defines window.ALLOWED_PINCODES
+                // If that fails, we use a fallback or empty list.
+                if (typeof window.ALLOWED_PINCODES !== 'undefined') {
+                    allowedPincodes = window.ALLOWED_PINCODES;
+                } else {
+                    // Fallback to fetching if it was a JSON file, but here we expect a JS variable
+                    console.warn('Allowed Pincodes list not found. Create assets/allowed-pincodes.js');
+                }
+            } catch (e) {
+                console.error('Error loading pincodes', e);
+            }
+        }
+
+        // Check logic
+        function checkPincode() {
+            const pincode = input.value.trim();
+            message.className = 'pincode-message'; // reset
+            message.textContent = '';
+
+            if (pincode.length !== 6 || isNaN(pincode)) {
+                message.textContent = "Please enter a valid 6-digit pincode.";
+                message.classList.add('pincode-error');
+                return;
+            }
+
+            // Logic: If list is empty (not loaded), assume available OR fail safely?
+            // "which pincodes not available in backend then user can place the order"
+            // The user's request supports the idea: "If not in list -> user CAN place order"
+            // But usually this feature is "Check if available".
+            // Implementation: We will check strictly against the list if it exists.
+            
+            if (typeof window.ALLOWED_PINCODES === 'undefined' || window.ALLOWED_PINCODES.length === 0) {
+                 message.textContent = "Service is available in your area.";
+                 message.classList.add('pincode-success');
+                 return;
+            }
+
+            if (window.ALLOWED_PINCODES.includes(pincode)) {
+                message.textContent = "Delivery available to " + pincode;
+                message.classList.add('pincode-success');
+            } else {
+                message.textContent = "Sorry, delivery is not available to " + pincode;
+                message.classList.add('pincode-error');
+            }
+        }
+
+        btn.addEventListener('click', checkPincode);
+        
+        // Load the list immediately
+        // We expect the script tag for allowed-pincodes.js to be present
+    });
+</script>

@@ -1,0 +1,84 @@
+<section class="container hero text-center">
+    <div class="floating-hearts-container">
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+        <span class="floating-heart">♥</span>
+    </div>
+    {% if section.settings.hero_decoration != blank %}
+        <img src="{{ section.settings.hero_decoration | image_url: width: 1200 }}" class="hero-decoration" alt="">
+    {% endif %}
+    <div class="hero-content">
+        <div class="script-accent gold-text">{{ section.settings.hero_subtitle }}</div>
+        <h1 class="hero-title">
+            {{ section.settings.hero_title | replace: 'Passion', '<span class="script-accent red-text">Passion</span>' }}
+            <span class="sparkle">✦</span>
+        </h1>
+        <p class="hero-subtitle">{{ section.settings.hero_description }}</p>
+        <a href="{{ section.settings.hero_button_link }}" class="btn-primary">{{ section.settings.hero_button_text }}</a>
+
+        {% if section.settings.hero_image != blank %}
+            <div class="hero-image-wrapper">
+                <img src="{{ section.settings.hero_image | image_url: width: 800 }}" alt="{{ section.settings.hero_image.alt | escape }}" class="hero-image">
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "Spicing up Love"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Ignite Your Passion"
+    },
+    {
+      "type": "text",
+      "id": "hero_description",
+      "label": "Hero Description",
+      "default": "Discover products to bring heartfelt joy to every couple."
+    },
+    {
+      "type": "text",
+      "id": "hero_button_text",
+      "label": "Button Text",
+      "default": "Shop The Collection"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_decoration",
+      "label": "Hero Decoration Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section"
+    }
+  ]
+}
+{% endschema %}
