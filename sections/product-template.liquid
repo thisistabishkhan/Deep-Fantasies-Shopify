@@ -81,11 +81,7 @@
             {% if product.metafields.custom.left_content != blank %}
                 <div class="product-detail-section product-detail-section-left">
                     <h2 class="product-detail-section-title">
-                        {% if section.settings.inside_section_heading != blank %}
-                            {{ section.settings.inside_section_heading }}
-                        {% else %}
-                            Inside the <span class="script-accent gold-text">{{ product.title }}</span>
-                        {% endif %}
+                        {{ section.settings.inside_heading_prefix }} <span class="script-accent {{ section.settings.inside_heading_color }}">{{ section.settings.inside_heading_highlight | default: product.title }}</span>
                     </h2>
                     <div class="product-detail-content">
                         {{ product.metafields.custom.left_content | metafield_tag }}
@@ -202,11 +198,40 @@
   "name": "Product Template",
   "settings": [
     {
-      "type": "html",
-      "id": "inside_section_heading",
-      "label": "Inside Section Heading",
-      "default": "Inside the <span class=\"script-accent gold-text\">After Dark Pouch</span>",
-      "info": "Customize the heading for the 'Inside' section. Use HTML for styling."
+      "type": "header",
+      "content": "Inside Section Settings"
+    },
+    {
+      "type": "text",
+      "id": "inside_heading_prefix",
+      "label": "Heading Prefix",
+      "default": "Inside the"
+    },
+    {
+      "type": "text",
+      "id": "inside_heading_highlight",
+      "label": "Highlighted Text",
+      "info": "Leave blank to automatically use the Product Title"
+    },
+    {
+      "type": "select",
+      "id": "inside_heading_color",
+      "label": "Highlight Color",
+      "options": [
+        {
+          "value": "gold-text",
+          "label": "Gold"
+        },
+        {
+          "value": "red-text",
+          "label": "Red"
+        }
+      ],
+      "default": "gold-text"
+    },
+    {
+      "type": "header",
+      "content": "Testimonials Section"
     },
     {
       "type": "html",
@@ -220,6 +245,10 @@
       "id": "show_reviews",
       "label": "Show customer reviews",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Love Marquee"
     },
     {
       "type": "checkbox",
@@ -244,6 +273,10 @@
       "id": "marquee_text_3",
       "label": "Marquee Text 3",
       "default": "Write your own love story"
+    },
+    {
+      "type": "header",
+      "content": "Related Products"
     },
     {
       "type": "html",
