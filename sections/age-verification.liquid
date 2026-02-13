@@ -208,8 +208,10 @@
   <script>
     (function() {
       const storageKey = 'age_verified_status';
+      const timeKey = 'age_blocked_until';
       const allowValue = 'allowed';
       const blockValue = 'blocked';
+      const blockDuration = 3600000; // 1 Hour in milliseconds
       
       const overlay = document.getElementById('age-verification-overlay');
       const blockedScreen = document.getElementById('age-verification-blocked');
@@ -219,13 +221,25 @@
 
       // Check Status Immediate
       const currentStatus = localStorage.getItem(storageKey);
+      const blockedUntil = localStorage.getItem(timeKey);
 
       if (currentStatus === allowValue) {
         // Allowed: Do nothing, let user browse
       } else if (currentStatus === blockValue) {
-        // Blocked: Show blocked screen immediately
-        blockedScreen.style.display = 'flex';
-        body.classList.add('age-gate-locked');
+        // Check if block time has expired
+        if (blockedUntil && Date.now() > parseInt(blockedUntil)) {
+             // Expired: Clear block and show Age Gate
+             localStorage.removeItem(storageKey);
+             localStorage.removeItem(timeKey);
+             overlay.style.display = 'flex';
+             body.classList.add('age-gate-locked');
+             blockedScreen.style.display = 'none';
+        } else {
+            // Still Blocked: Show blocked screen immediately
+            blockedScreen.style.display = 'flex';
+            body.classList.add('age-gate-locked');
+            overlay.style.display = 'none';
+        }
       } else {
         // Unknown: Show Age Gate
         overlay.style.display = 'flex';
@@ -236,15 +250,19 @@
       if(btnYes) {
         btnYes.addEventListener('click', function() {
           localStorage.setItem(storageKey, allowValue);
+          localStorage.removeItem(timeKey); // Clear any old block time just in case
           overlay.style.display = 'none';
           body.classList.remove('age-gate-locked');
         });
       }
 
-      // Handle EXIT
+      // Handle EXIT (No)
       if(btnExit) {
         btnExit.addEventListener('click', function() {
+          const unlockTime = Date.now() + blockDuration;
           localStorage.setItem(storageKey, blockValue);
+          localStorage.setItem(timeKey, unlockTime);
+          
           overlay.style.display = 'none';
           blockedScreen.style.display = 'flex';
           // Body remains locked
