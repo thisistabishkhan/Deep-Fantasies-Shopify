@@ -1,0 +1,52 @@
+<div class="container section-padding">
+  <div class="register-form-container" style="max-width: 500px; margin: 0 auto;">
+    <h1 class="text-center" style="margin-bottom: 30px; font-family: var(--font-heading);">Create Account</h1>
+    
+    {% form 'create_customer', class: 'register-form' %}
+      {{ form.errors | default_errors }}
+
+      <div style="margin-bottom: 20px;">
+        <label for="FirstName" style="display: block; margin-bottom: 8px;">First Name</label>
+        <input type="text" name="customer[first_name]" id="FirstName" placeholder="First Name" {% if form.first_name %}value="{{ form.first_name }}"{% endif %} style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label for="LastName" style="display: block; margin-bottom: 8px;">Last Name</label>
+        <input type="text" name="customer[last_name]" id="LastName" placeholder="Last Name" {% if form.last_name %}value="{{ form.last_name }}"{% endif %} style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label for="Email" style="display: block; margin-bottom: 8px;">Email</label>
+        <input type="email" name="customer[email]" id="Email" placeholder="Email" {% if form.email %}value="{{ form.email }}"{% endif %} autocorrect="off" autocapitalize="off" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;" required>
+      </div>
+
+      <div style="margin-bottom: 30px;">
+        <label for="CreatePassword" style="display: block; margin-bottom: 8px;">Password</label>
+        <input type="password" name="customer[password]" id="CreatePassword" placeholder="Password" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;" required>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn-primary">Create</button>
+      </div>
+      
+      <div class="text-center" style="margin-top: 20px;">
+        <a href="{{ routes.account_login_url }}" style="text-decoration: underline;">Login</a>
+      </div>
+    {% endform %}
+  </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Target the form we just created
+        const registerForm = document.querySelector('.register-form');
+        if (registerForm) {
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                window.showPrivacyPopup(function() {
+                   registerForm.submit();
+                });
+            });
+        }
+    });
+</script>

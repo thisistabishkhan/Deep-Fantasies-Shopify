@@ -29,7 +29,22 @@
             </div>
         </div>
     </div>
+    </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const cartDrawerCheckout = document.getElementById('cart-checkout');
+        if (cartDrawerCheckout) {
+            cartDrawerCheckout.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.showPrivacyPopup(function() {
+                    window.location.href = '/checkout';
+                });
+            });
+        }
+    });
+</script>
 
 {% schema %}
 {

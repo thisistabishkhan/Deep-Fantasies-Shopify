@@ -24,6 +24,20 @@
                     <button type="submit" class="btn-subscribe">Subscribe</button>
                 {% endform %}
             </div>
+            
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const newsletterForm = document.querySelector('.newsletter-form');
+                    if (newsletterForm) {
+                        newsletterForm.addEventListener('submit', function(e) {
+                            e.preventDefault();
+                            window.showPrivacyPopup(function() {
+                                newsletterForm.submit();
+                            });
+                        });
+                    }
+                });
+            </script>
         </div>
 
         <div class="footer-links-grid">

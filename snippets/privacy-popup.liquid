@@ -1,0 +1,117 @@
+<style>
+  .privacy-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .privacy-popup-overlay.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .privacy-popup-content {
+    background: var(--color-bg, #FCFAF5);
+    border: 2px solid var(--color-gold, #D4AF37);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+  }
+
+  .privacy-popup-overlay.active .privacy-popup-content {
+    transform: translateY(0);
+  }
+
+  .privacy-popup-icon {
+    font-size: 3rem;
+    color: var(--color-gold, #D4AF37);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .privacy-popup-text {
+    font-family: var(--font-heading, 'Nunito', sans-serif);
+    font-size: 1.25rem;
+    color: var(--color-text, #1A1A1A);
+    margin-bottom: 30px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .privacy-popup-btn {
+    background-color: var(--color-primary, #CC0000);
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .privacy-popup-btn:hover {
+    background-color: #A00000;
+    transform: translateY(-2px);
+  }
+</style>
+
+<div id="privacy-popup-overlay" class="privacy-popup-overlay">
+  <div class="privacy-popup-content">
+    <span class="privacy-popup-icon">🔒</span>
+    <div class="privacy-popup-text">
+      Your identity will not be disclosed.
+    </div>
+    <button id="privacy-popup-confirm" class="privacy-popup-btn">Continue</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const overlay = document.getElementById('privacy-popup-overlay');
+    const confirmBtn = document.getElementById('privacy-popup-confirm');
+    let currentCallback = null;
+
+    window.showPrivacyPopup = function(callback) {
+      currentCallback = callback;
+      overlay.classList.add('active');
+    };
+
+    window.hidePrivacyPopup = function() {
+      overlay.classList.remove('active');
+      currentCallback = null;
+    };
+
+    confirmBtn.addEventListener('click', function() {
+      if (currentCallback) {
+        currentCallback();
+      }
+      window.hidePrivacyPopup();
+    });
+
+    // Optional: Close on outside click if desired, keeping it strict for now (must click Continue)
+    // overlay.addEventListener('click', function(e) {
+    //   if (e.target === overlay) {
+    //     window.hidePrivacyPopup();
+    //   }
+    // });
+  })();
+</script>

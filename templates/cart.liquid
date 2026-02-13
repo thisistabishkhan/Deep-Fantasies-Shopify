@@ -132,8 +132,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // Checkout button
     const checkoutBtn = document.getElementById('cart-checkout-btn');
     if (checkoutBtn) {
-        checkoutBtn.addEventListener('click', function() {
-            window.location.href = '/checkout';
+        checkoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.showPrivacyPopup(function() {
+                window.location.href = '/checkout';
+            });
         });
     }
 
